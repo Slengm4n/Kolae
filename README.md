@@ -156,7 +156,7 @@ Trabalho desenvolvido na **FATEC Ferraz de Vasconcelos**, 2026.
 Fluxo baseado em Pull Requests:
 
 * Uma branch por tarefa (`feat/...`, `fix/...`, `docs/...`, `ci/...`, `chore/...`, `release/...`), com PR para a `main`. A `main` vai direto para produção.
-* A `develop` é um espelho da `main`, atualizada após cada merge.
+* A `develop` é a **homologação**: a PR entra primeiro nela, que publica em `teste.kolae.online` para conferir, e depois vai para a `main` ([como montar](docs/hospedagem.md#homologação-testekolaeonline)).
 * Versionamento [SemVer](https://semver.org/lang/pt-BR/) com tags `vX.Y.Z`: minor para entregas de sprint, patch para correções. Mudanças registradas no [CHANGELOG](CHANGELOG.md).
 
 ---

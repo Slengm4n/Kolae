@@ -63,6 +63,46 @@ Depois, rodar o workflow "Deploy (FTP)" de novo (Actions → último deploy → 
 - Atualizar `docs/api.md`, `docs/setup.md`, `docs/CLAUDE.md` e a D13 em `docs/decisoes.md` (o app deixa de depender do notebook). ✔ Feito em 29/10 (D41).
 - Cancelar o InfinityFree só depois de alguns dias sem problema.
 
+## Homologação (`teste.kolae.online`)
+
+Cópia do site para testar antes da produção (e, depois, o Kolae 2.0 em Laravel). A `develop` vira
+"o que está em teste": PR entra primeiro na `develop`, publica sozinha na homologação, e só depois
+vai para a `main`. **Nada aqui mexe na produção.**
+
+**No cPanel (uma vez):**
+
+1. **Subdomínio:** Domínios → Domínios → *Criar um novo domínio* → `teste.kolae.online`,
+   **desmarcar** "Compartilhar raiz do documento" e usar a pasta `teste.kolae.online` (fica em
+   `/home1/joao5502/teste.kolae.online`, **fora da `public_html`**: o deploy da produção nunca
+   encosta nela). O SSL vem pelo AutoSSL (pode levar algumas horas).
+2. **Banco:** Database Wizard → banco `kolae_teste` e usuário `kolae_teste` (o cPanel põe o
+   prefixo: `joao5502_kolae_teste`), senha gerada pelo próprio cPanel, **todos os privilégios**.
+   A senha fica só no cPanel e no `config.php` da homologação.
+3. **Cópia da produção:** phpMyAdmin → banco da produção → Exportar (SQL) → banco de teste →
+   Importar. **Logo em seguida**, com o banco de teste selecionado, importar
+   `database/homologacao/anonimizar.sql` (antes, trocar a lista `@manter` pelos e-mails de vocês).
+   O script só roda em banco com "teste" no nome; nos outros, não muda nada.
+4. **Fotos (opcional):** Gerenciador de arquivos → copiar `public_html/uploads` para
+   `teste.kolae.online/uploads`.
+5. **Conta de FTP:** Contas FTP → usuário `deploy-teste`, diretório `teste.kolae.online` (só essa
+   pasta), senha forte.
+6. **`config.php`:** copiar o da produção para `teste.kolae.online/` e trocar: `DB_NAME`, `DB_USER`
+   e `DB_PASS` pelos do banco de teste; `JWT_SECRET` por um valor novo; `SMTP_HOST` por `''` (sem
+   e-mail). **Manter** `ENCRYPTION_KEY` e `ENCRYPTION_IV` iguais aos da produção (senão os CNPJs da
+   cópia não abrem).
+
+**No GitHub (uma vez):** Settings → Secrets and variables → Actions → criar `FTP_TESTE_SERVER`
+(o mesmo servidor do `FTP_SERVER`), `FTP_TESTE_USERNAME` e `FTP_TESTE_PASSWORD` (a conta do passo 5).
+Enquanto eles não existirem, o push na `develop` só roda os testes e avisa que não publicou.
+
+**Como fica:** push na `develop` → testes → publica em `https://teste.kolae.online`. A homologação
+manda o cabeçalho `X-Robots-Tag: noindex` (o Google não indexa) e as contas da cópia têm e-mail
+`@kolae.invalid` (nenhum e-mail sai para pessoa real) e senha `teste123`.
+
+**Para o Laravel, depois:** confirmar se o plano tem **Acesso SSH** (seção "Segurança" do cPanel),
+para o `php artisan migrate`; sem SSH, dá para rodar comandos por uma Tarefa Cron de uma vez só.
+O subdomínio do Laravel aponta para a pasta `public/` do projeto.
+
 ## O que falta depois da migração
 
 Tudo no cPanel da HostGator, sem mudar código. Marque conforme for fazendo.

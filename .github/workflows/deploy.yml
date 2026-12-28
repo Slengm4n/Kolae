@@ -1,14 +1,17 @@
 name: Testes e deploy (FTP)
 
-# Em PR para a main: só os testes (o PR mostra ✓ ou ✗ antes do merge).
+# Em PR para a main ou a develop: só os testes (o PR mostra ✓ ou ✗ antes do merge).
 # Em push na main: os testes e, se passarem, o deploy na produção (D56).
+# Em push na develop: os testes e, se passarem, o deploy na homologação (teste.kolae.online).
 on:
     push:
         branches:
             - main
+            - develop
     pull_request:
         branches:
             - main
+            - develop
 
 # Os jobs só leem o código (testes e envio por FTP): a chave do GitHub fica só com leitura
 permissions:
@@ -89,7 +92,7 @@ jobs:
     ftp-deploy:
         # Só publica se os testes passarem, e só em push na main (nunca em PR)
         needs: testes
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         runs-on: ubuntu-latest
 
         steps:
@@ -113,6 +116,52 @@ jobs:
                   # Pasta do site, vista pela conta de FTP. Na HostGator a conta deploy@kolae.online
                   # já começa na public_html, então é /. Vem do secret FTP_SERVER_DIR (D41).
                   server-dir: ${{ secrets.FTP_SERVER_DIR || '/' }}
+                  exclude: |
+                      **/.git*
+                      **/.git*/**
+                      **/node_modules/**
+                      config.php
+                      .env
+                      logs/**
+                      tests/**
+
+    homologacao:
+        # Push na develop: publica em teste.kolae.online (pasta própria, fora da public_html), com a
+        # conta de FTP da homologação. Enquanto os secrets FTP_TESTE_* não existirem, só avisa e sai.
+        needs: testes
+        if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+        runs-on: ubuntu-latest
+        env:
+            TEM_FTP: ${{ secrets.FTP_TESTE_SERVER != '' }}
+
+        steps:
+            - name: Homologação ainda não configurada
+              if: env.TEM_FTP != 'true'
+              run: echo "::notice::Sem os secrets FTP_TESTE_*: nada publicado na homologação (ver docs/hospedagem.md, Homologação)."
+
+            - name: Check out code
+              if: env.TEM_FTP == 'true'
+              uses: actions/checkout@v4
+
+            - name: Setup PHP
+              if: env.TEM_FTP == 'true'
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.2'
+
+            - name: Install Dependencies
+              if: env.TEM_FTP == 'true'
+              run: composer install --no-dev --optimize-autoloader
+
+            - name: FTP Deploy (homologação)
+              if: env.TEM_FTP == 'true'
+              uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+              with:
+                  server: ${{ secrets.FTP_TESTE_SERVER }}
+                  username: ${{ secrets.FTP_TESTE_USERNAME }}
+                  password: ${{ secrets.FTP_TESTE_PASSWORD }}
+                  # A conta de FTP da homologação já começa na pasta dela, então é /
+                  server-dir: ${{ secrets.FTP_TESTE_SERVER_DIR || '/' }}
                   exclude: |
                       **/.git*
                       **/.git*/**

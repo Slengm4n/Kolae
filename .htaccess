@@ -6,6 +6,10 @@
     RewriteCond %{HTTP:Authorization} ^(.*)
     RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
 
+    # Pastas e arquivos internos nunca são servidos (código, documentação, banco, testes, dependências)
+    RewriteRule ^(app|includes|lang|database|docs|tests|src|vendor|node_modules|logs)(/|$) - [F,L]
+    RewriteRule ^(composer\.(json|lock)|package(-lock)?\.json|[^/]+\.md|vite\.config\.js|postcss\.config\.js|config(\.example)?\.php)$ - [F,L]
+
     # Se o arquivo ou pasta física existir, acessa direto
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
@@ -29,6 +33,10 @@
     ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 <IfModule mod_headers.c>
+    # Homologação (teste.kolae.online): o Google não indexa o site de teste
+    <If "%{HTTP_HOST} =~ /^teste\./">
+        Header set X-Robots-Tag "noindex, nofollow"
+    </If>
     <FilesMatch "\.(css|js)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
