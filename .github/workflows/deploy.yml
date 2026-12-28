@@ -137,7 +137,8 @@ jobs:
         steps:
             - name: Homologação ainda não configurada
               if: env.TEM_FTP != 'true'
-              run: echo "::notice::Sem os secrets FTP_TESTE_*: nada publicado na homologação (ver docs/hospedagem.md, Homologação)."
+              # Entre aspas simples: "FTP_TESTE_*: nada" sem aspas o YAML lê como outro campo
+              run: 'echo "::notice::Sem os secrets FTP_TESTE_* - nada publicado na homologação (ver docs/hospedagem.md, seção Homologação)."'
 
             - name: Check out code
               if: env.TEM_FTP == 'true'
@@ -161,7 +162,7 @@ jobs:
                   username: ${{ secrets.FTP_TESTE_USERNAME }}
                   password: ${{ secrets.FTP_TESTE_PASSWORD }}
                   # A conta de FTP da homologação já começa na pasta dela, então é /
-                  server-dir: ${{ secrets.FTP_TESTE_SERVER_DIR || '/' }}
+                  server-dir: /
                   exclude: |
                       **/.git*
                       **/.git*/**
