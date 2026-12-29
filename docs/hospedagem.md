@@ -119,10 +119,8 @@ homologação. A produção não recebe a pasta `v2/`. Workflow: `.github/workfl
    (`migrate:fresh`, `db:wipe`...) são recusados.
 4. **Secrets no GitHub:** `FTP_V2_SERVER`, `FTP_V2_USERNAME`, `FTP_V2_PASSWORD`.
 5. **Primeiro deploy:** push na `develop` com mudança em `v2/`.
-6. **PHP 8.4, só depois do primeiro deploy:** MultiPHP Manager → marcar **só**
-   `v2.teste.kolae.online` → PHP 8.4 → Aplicar. As dependências exigem o 8.4. O cPanel grava a
-   versão no `public/.htaccess`, e o primeiro deploy sobrescreve esse arquivo: antes dele, a
-   escolha se perde. Se um dia o `v2/public/.htaccess` mudar no repositório, aplicar de novo.
+6. **PHP 8.4:** já vem no `v2/public/.htaccess` do repositório (as dependências exigem o 8.4). Não
+   precisa escolher no cPanel; para mudar a versão, mudar esse arquivo.
 7. **Conferir:** `https://v2.teste.kolae.online/up` responde 200 com o banco no ar e 500 sem ele.
 
 ## O que falta depois da migração
