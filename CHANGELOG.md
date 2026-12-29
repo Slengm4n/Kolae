@@ -17,6 +17,7 @@ Cada versão tem uma tag `vX.Y.Z` e uma release no GitHub com o texto da seção
 - **Homologação (`teste.kolae.online`):** push na `develop` roda os testes e publica numa cópia do site, fora da `public_html`, para conferir antes da produção. Script `database/homologacao/anonimizar.sql` para a cópia do banco (e-mails `@kolae.invalid`, que nunca recebem e-mail, e senha de teste), com trava para só rodar em banco de teste. Passo a passo em `docs/hospedagem.md`.
 
 ### Segurança
+- **HTTPS obrigatório:** `http://kolae.online` e os subdomínios passam a redirecionar para `https://`. Antes, a tela de login abria sem criptografia; o cPanel da HostGator não oferece a opção, então a regra fica no `.htaccess`.
 - Pastas e arquivos internos (`app`, `docs`, `database`, `tests`, `vendor`, `composer.json`, `*.md`...) deixam de ser servidos pelo site; antes, `kolae.online/docs/CLAUDE.md` abria no navegador.
 
 ### Alterado
