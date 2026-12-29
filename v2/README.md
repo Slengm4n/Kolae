@@ -4,7 +4,7 @@ Reescrita do Kolae em Laravel, com as mesmas telas, regras, URLs e contrato da A
 partes e andamento em [`docs/proposta-laravel.md`](../docs/proposta-laravel.md). O site no ar ainda
 é o da raiz do repositório.
 
-**Precisa de PHP 8.4.** No PC de casa: `F:\Programas\php84\php.exe` (separado do XAMPP).
+**Precisa de PHP 8.3 ou 8.4.** No PC de casa: `F:\Programas\php84\php.exe` (separado do XAMPP).
 
 ```bash
 composer install

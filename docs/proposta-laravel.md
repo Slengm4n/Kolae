@@ -23,7 +23,7 @@ para as próximas versões e para o portfólio.
 | Login da API | **JWT mantido**, com o mesmo `JWT_SECRET` | O app não muda e ninguém é deslogado na troca |
 | Hospedagem | **HostGator** (a mesma), sem Redis, filas e WebSocket | Cache e fila no banco, com Tarefa Cron; o chat segue por consulta periódica |
 | Base | **Laravel 13 limpo**; a branch `v2.0-laravel` (abril, Laravel 12) só como consulta | Ela ficou 217 commits atrás, com Docker e Redis |
-| Versões (29/12) | **Laravel 13** com **PHP 8.4**, só no subdomínio do Laravel | O Laravel 12 perde as correções de segurança em 24/02/2027, logo depois da troca; o 13 vai até 17/03/2028. A HostGator oferece do PHP 8.1 ao 8.5, por domínio; o site atual segue no 8.3 |
+| Versões (29/12) | **Laravel 13**, funcionando no **PHP 8.3** (o da conta na HostGator) e no 8.4 | O Laravel 12 perde as correções de segurança em 24/02/2027, logo depois da troca; o 13 vai até 17/03/2028. A HostGator oferece do PHP 8.1 ao 8.5, por domínio; o site atual segue no 8.3 |
 | Site atual | **Continua no ar**, só com correções (v1.7.x), até a troca | A produção não para durante a migração |
 
 ## Como, em uma frase
@@ -118,3 +118,4 @@ celular. Depois, as ideias de `docs/sugestoes.md` (partidas com jogadores, favor
 | 28/12 | Proposta escrita com as decisões do João: paridade primeiro, JWT mantido, prazo até a volta às aulas | Aprovada (D68) |
 | 29/12 | Versão corrigida antes de começar: a proposta dizia Laravel 12, escolhido sem conferir o prazo de suporte. SSH: a chave foi aceita, mas o acesso ao shell vem desligado no plano (pedir ao suporte da HostGator) | Laravel 13 + PHP 8.4, confirmado pelo João |
 | 29/12 | **Parte B** (`feat/laravel-base`): Laravel 13 em `v2/`, migration inicial, `/up` conferindo o banco, 8 testes. Provado num banco descartável já com dados: `migrate` manteve tudo e `migrate:fresh`, `migrate:rollback` e `db:wipe` foram recusados. As tabelas internas do Laravel (`cache`, `jobs`...) são novas; nenhuma do Kolae muda | Pronta no código; falta o subdomínio para publicar (`docs/hospedagem.md`) |
+| 29/12 | Primeiro deploy em `v2.teste.kolae.online` (1h25, só na primeira vez). O site não abria: a escolha do PHP 8.4 se perdia no deploy, e o bloco do cPanel fixado no repositório deu 404 | Dependências refeitas para o PHP 8.3 e o 8.4; os testes rodam nas duas versões |

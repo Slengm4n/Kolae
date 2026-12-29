@@ -119,8 +119,10 @@ homologação. A produção não recebe a pasta `v2/`. Workflow: `.github/workfl
    (`migrate:fresh`, `db:wipe`...) são recusados.
 4. **Secrets no GitHub:** `FTP_V2_SERVER`, `FTP_V2_USERNAME`, `FTP_V2_PASSWORD`.
 5. **Primeiro deploy:** push na `develop` com mudança em `v2/`.
-6. **PHP 8.4:** já vem no `v2/public/.htaccess` do repositório (as dependências exigem o 8.4). Não
-   precisa escolher no cPanel; para mudar a versão, mudar esse arquivo.
+6. **PHP:** nada a escolher. As dependências funcionam no 8.3 (o padrão da conta) e no 8.4
+   (`config.platform.php` no `v2/composer.json`). A escolha feita no cPanel vai para o
+   `public/.htaccess`, que o deploy sobrescreve; e o bloco padrão do cPanel
+   (`application/x-httpd-ea-php84`), posto à mão, deu 404 em todo o PHP nesta hospedagem.
 7. **Conferir:** `https://v2.teste.kolae.online/up` responde 200 com o banco no ar e 500 sem ele.
 
 ## O que falta depois da migração

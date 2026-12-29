@@ -22,7 +22,7 @@ O índice está em [`docs/README.md`](README.md). Resumo:
 
 ## Situação em 28/12/2026
 
-- **Kolae 2.0 em Laravel (D68, `docs/proposta-laravel.md`):** começou em 28/12, prazo até a volta às aulas (meados de fevereiro de 2027). **Laravel 13 e PHP 8.4**, na pasta `v2/`. Paridade primeiro (mesmas telas, regras, URLs e contrato da API), JWT mantido, mesmo banco, HostGator. Partes A–I, uma PR cada, na `develop`, conferida na homologação. O site atual (v1.7.x) fica no ar só com correções até a troca.
+- **Kolae 2.0 em Laravel (D68, `docs/proposta-laravel.md`):** começou em 28/12, prazo até a volta às aulas (meados de fevereiro de 2027). **Laravel 13** (PHP 8.3 e 8.4), na pasta `v2/`. Paridade primeiro (mesmas telas, regras, URLs e contrato da API), JWT mantido, mesmo banco, HostGator. Partes A–I, uma PR cada, na `develop`, conferida na homologação. O site atual (v1.7.x) fica no ar só com correções até a troca.
 - **Homologação** (`teste.kolae.online`, desde 28/12): cópia anonimizada do banco (`joao5502_kolae_teste`, contas `usuarioN@kolae.invalid` com senha `teste123`), deploy a cada push na `develop` (secrets `FTP_TESTE_*`, conta FTP `deploy-teste`). Passo a passo em `docs/hospedagem.md`.
 - **v1.7.0 lançada (24/11), a versão de entrega:** Kolae Premium (D61–D64: plano do dono, estatísticas, anúncios, pedidos de horário e notificações), chat (D66), rework do painel do dono e do admin (D67, partes B e C), redes sociais (D60), animações. Antes: v1.6.0 (02/11), v1.5.0 e v1.4.0. Correções até a entrega viram v1.7.1, v1.7.2… (patch).
 - **Entrega (D28):** feita em 28/11 com a v1.7.0.
