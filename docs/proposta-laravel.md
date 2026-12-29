@@ -1,12 +1,12 @@
 # Proposta: Kolae 2.0 em Laravel
 
 **Situação:** aprovada pelo João em 28/12/2026 (vira a **D68**). Nada mudou no código ainda.
-**Prazo:** até a **volta às aulas** (início de fevereiro de 2027; confirmar a data). Cerca de 5 semanas.
+**Prazo:** até a **volta às aulas** (meados de fevereiro de 2027). Cerca de 7 semanas.
 **Esforço:** G. Uma pessoa no backend (João), o Rafael testa o app contra a versão nova.
 
 ## O que é
 
-Reescrever o site e a API do Kolae em **Laravel 12**, **sem mudar nada para quem usa**: as mesmas
+Reescrever o site e a API do Kolae em **Laravel 13**, **sem mudar nada para quem usa**: as mesmas
 telas, as mesmas regras e o **mesmo contrato da API** (`docs/api.md`), para o app do Rafael
 continuar funcionando sem nenhuma alteração. Funcionalidades novas (login com Google, 2FA, cadastro
 em 3 passos, push) só **depois** da troca.
@@ -22,7 +22,8 @@ para as próximas versões e para o portfólio.
 | Escopo | **Paridade primeiro**, novidades depois | Se algo quebrar, a culpa é da migração, não da novidade |
 | Login da API | **JWT mantido**, com o mesmo `JWT_SECRET` | O app não muda e ninguém é deslogado na troca |
 | Hospedagem | **HostGator** (a mesma), sem Redis, filas e WebSocket | Cache e fila no banco, com Tarefa Cron; o chat segue por consulta periódica |
-| Base | **Laravel 12 limpo**; a branch `v2.0-laravel` (abril) só como consulta | Ela ficou 217 commits atrás, com Docker e Redis |
+| Base | **Laravel 13 limpo**; a branch `v2.0-laravel` (abril, Laravel 12) só como consulta | Ela ficou 217 commits atrás, com Docker e Redis |
+| Versões (29/12) | **Laravel 13** com **PHP 8.4**, só no subdomínio do Laravel | O Laravel 12 perde as correções de segurança em 24/02/2027, logo depois da troca; o 13 vai até 17/03/2028. A HostGator oferece do PHP 8.1 ao 8.5, por domínio; o site atual segue no 8.3 |
 | Site atual | **Continua no ar**, só com correções (v1.7.x), até a troca | A produção não para durante a migração |
 
 ## Como, em uma frase
@@ -73,7 +74,7 @@ produção é só mudar a pasta do domínio, com o PHP atual guardado para volta
 | Parte | O quê | Pronta quando |
 | :---- | :---- | :---- |
 | **A** | Esta proposta e a D68 | Aprovada |
-| **B** | Esqueleto: Laravel 12 limpo no repositório, conexão ao banco atual, *migration* inicial do `schema.sql`, CI com PHPUnit, deploy num subdomínio de homologação próprio (`v2.teste.kolae.online` → pasta `public/`) | Página inicial abrindo na homologação |
+| **B** | Esqueleto: Laravel 13 limpo na pasta `v2/` do repositório, conexão ao banco atual, *migration* inicial do `schema.sql`, CI com PHPUnit, deploy num subdomínio de homologação próprio (`v2.teste.kolae.online` → pasta `public/`) | Página inicial abrindo na homologação |
 | **C** | **API de contas:** login, cadastro, esqueci a senha, `/me`, foto, senha (JWT igual) | Testes de conta da API passando |
 | **D** | **API de quadras:** lista, detalhe com status ao vivo, horário do dia, eventos, anúncios, esportes | Testes de quadras e anúncios da API passando |
 | **E** | **API de chat, pedidos e notificações** | `chat_api` e `pedidos_api` passando; **app do Rafael funcionando inteiro na homologação** |
@@ -91,7 +92,8 @@ produção é só mudar a pasta do domínio, com o PHP atual guardado para volta
 | Semana de 11/01 | E (e o Rafael testa o app) |
 | Semana de 18/01 | F |
 | Semana de 25/01 | G |
-| Até a volta às aulas | H e I |
+| Semana de 01/02 | H |
+| Semana de 08/02, até a volta às aulas | I e folga para imprevistos |
 
 ## Se der errado (plano B)
 
@@ -114,3 +116,4 @@ celular. Depois, as ideias de `docs/sugestoes.md` (partidas com jogadores, favor
 | :---- | :---- | :---- |
 | 28/12 | Homologação montada (`teste.kolae.online`, cópia anonimizada do banco, deploy pela `develop`) e pastas internas fora do ar na produção. `.env` e `vendor` tirados da `v2.0-laravel` | ✅ |
 | 28/12 | Proposta escrita com as decisões do João: paridade primeiro, JWT mantido, prazo até a volta às aulas | Aprovada (D68) |
+| 29/12 | Versão corrigida antes de começar: a proposta dizia Laravel 12, escolhido sem conferir o prazo de suporte. SSH: a chave foi aceita, mas o acesso ao shell vem desligado no plano (pedir ao suporte da HostGator) | Laravel 13 + PHP 8.4, confirmado pelo João |

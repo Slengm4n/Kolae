@@ -13,7 +13,7 @@ Passo a passo para trocar a produção do InfinityFree para a HostGator (Plano S
 
 ## 2. cPanel: PHP
 
-- "Selecionar versão do PHP" ou "MultiPHP Manager": **8.2** (mínimo 8.0).
+- "Selecionar versão do PHP" ou "MultiPHP Manager": **8.3** (conferido em 29/12/2026; a versão é por domínio, de 8.1 a 8.5). Mínimo 8.2.
 - Extensões ligadas: `gd`, `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `curl`.
 
 ## 3. cPanel: banco
