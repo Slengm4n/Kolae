@@ -7,7 +7,7 @@
     RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
 
     # Pastas e arquivos internos nunca são servidos (código, documentação, banco, testes, dependências)
-    RewriteRule ^(app|includes|lang|database|docs|tests|src|vendor|node_modules|logs)(/|$) - [F,L]
+    RewriteRule ^(app|includes|lang|database|docs|tests|src|vendor|node_modules|logs|v2)(/|$) - [F,L]
     RewriteRule ^(composer\.(json|lock)|package(-lock)?\.json|[^/]+\.md|vite\.config\.js|postcss\.config\.js|config(\.example)?\.php)$ - [F,L]
 
     # Se o arquivo ou pasta física existir, acessa direto

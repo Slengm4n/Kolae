@@ -13,10 +13,14 @@ Cada versão tem uma tag `vX.Y.Z` e uma release no GitHub com o texto da seção
 ## [Não lançado]
 
 ### Adicionado
+- **Esqueleto do Kolae 2.0 em Laravel 13 (D68, parte B):** pasta `v2/`, com PHP 8.4, no mesmo banco do site atual. A primeira migration cria as tabelas só em banco vazio e não muda um banco que já existe; os comandos que apagam o banco são recusados fora do PC e dos testes. Testes e publicação em `v2.teste.kolae.online` pelo `.github/workflows/v2.yml`; a pasta não vai para a produção nem para `teste.kolae.online`.
 - **Homologação (`teste.kolae.online`):** push na `develop` roda os testes e publica numa cópia do site, fora da `public_html`, para conferir antes da produção. Script `database/homologacao/anonimizar.sql` para a cópia do banco (e-mails `@kolae.invalid`, que nunca recebem e-mail, e senha de teste), com trava para só rodar em banco de teste. Passo a passo em `docs/hospedagem.md`.
 
 ### Segurança
 - Pastas e arquivos internos (`app`, `docs`, `database`, `tests`, `vendor`, `composer.json`, `*.md`...) deixam de ser servidos pelo site; antes, `kolae.online/docs/CLAUDE.md` abria no navegador.
+
+### Alterado
+- Os testes automáticos do site atual passam do PHP 8.2 para o 8.3, a versão que a produção usa.
 
 ## [1.7.0] - 2026-11-24
 
