@@ -30,6 +30,11 @@ jobs:
     testes:
         runs-on: ubuntu-latest
 
+        # A HostGator usa o 8.3 por padrão; o 8.4 é o do PC
+        strategy:
+            matrix:
+                php: ['8.3', '8.4']
+
         # Banco descartável só para os testes (o phpunit.xml sempre usa kolae_v2_teste)
         services:
             mysql:
@@ -50,7 +55,7 @@ jobs:
 
             - uses: shivammathur/setup-php@v2
               with:
-                  php-version: '8.4'
+                  php-version: ${{ matrix.php }}
                   extensions: pdo_mysql, gd, mbstring, openssl
 
             - run: composer install --no-progress
@@ -81,7 +86,7 @@ jobs:
             - uses: shivammathur/setup-php@v2
               if: env.TEM_FTP == 'true'
               with:
-                  php-version: '8.4'
+                  php-version: '8.3'
 
             - if: env.TEM_FTP == 'true'
               run: composer install --no-dev --optimize-autoloader --no-progress
