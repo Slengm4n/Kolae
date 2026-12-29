@@ -24,7 +24,7 @@ jobs:
       - name: Configurar PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2' # Mesma versão do XAMPP do projeto, da HostGator e do job "testes"
+          php-version: '8.3' # Mesma versão da HostGator e do job "testes"
 
       # Passo 3: Roda o verificador de sintaxe nativo do PHP em todos os arquivos .php
       # O comando 'find' localiza todos os arquivos que terminam com .php

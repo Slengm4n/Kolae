@@ -13,7 +13,7 @@ Passo a passo para trocar a produção do InfinityFree para a HostGator (Plano S
 
 ## 2. cPanel: PHP
 
-- "Selecionar versão do PHP" ou "MultiPHP Manager": **8.2** (mínimo 8.0).
+- "Selecionar versão do PHP" ou "MultiPHP Manager": **8.3** (conferido em 29/12/2026; a versão é por domínio, de 8.1 a 8.5). Mínimo 8.2.
 - Extensões ligadas: `gd`, `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `curl`.
 
 ## 3. cPanel: banco
@@ -102,6 +102,28 @@ manda o cabeçalho `X-Robots-Tag: noindex` (o Google não indexa) e as contas da
 **Para o Laravel, depois:** confirmar se o plano tem **Acesso SSH** (seção "Segurança" do cPanel),
 para o `php artisan migrate`; sem SSH, dá para rodar comandos por uma Tarefa Cron de uma vez só.
 O subdomínio do Laravel aponta para a pasta `public/` do projeto.
+
+## Homologação do Laravel (`v2.teste.kolae.online`)
+
+O Kolae 2.0 (pasta `v2/`, D68) publica num subdomínio próprio, no **mesmo banco de teste** da
+homologação. A produção não recebe a pasta `v2/`. Workflow: `.github/workflows/v2.yml`.
+
+1. **Subdomínio:** `v2.teste.kolae.online`, sem compartilhar a raiz, com a raiz do documento em
+   **`v2.teste.kolae.online/public`** (só a pasta `public/` pode ficar visível).
+2. **Conta de FTP:** usuário `deploy-v2`, diretório **`v2.teste.kolae.online`** (sem o `/public`).
+3. **`.env`:** criar em `v2.teste.kolae.online/.env` (fora da `public/`), a partir do
+   `v2/.env.example`, trocando:
+   `APP_ENV=staging`, `APP_DEBUG=false`, `APP_URL=https://v2.teste.kolae.online`, `APP_KEY` (gerar
+   uma), `DB_HOST=localhost`, `DB_DATABASE` e `DB_USERNAME` = `joao5502_kolae_teste`,
+   `DB_PASSWORD` do banco de teste. Com `APP_ENV=staging`, os comandos que apagam o banco
+   (`migrate:fresh`, `db:wipe`...) são recusados.
+4. **Secrets no GitHub:** `FTP_V2_SERVER`, `FTP_V2_USERNAME`, `FTP_V2_PASSWORD`.
+5. **Primeiro deploy:** push na `develop` com mudança em `v2/`.
+6. **PHP 8.4, só depois do primeiro deploy:** MultiPHP Manager → marcar **só**
+   `v2.teste.kolae.online` → PHP 8.4 → Aplicar. As dependências exigem o 8.4. O cPanel grava a
+   versão no `public/.htaccess`, e o primeiro deploy sobrescreve esse arquivo: antes dele, a
+   escolha se perde. Se um dia o `v2/public/.htaccess` mudar no repositório, aplicar de novo.
+7. **Conferir:** `https://v2.teste.kolae.online/up` responde 200 com o banco no ar e 500 sem ele.
 
 ## O que falta depois da migração
 

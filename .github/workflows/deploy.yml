@@ -43,7 +43,7 @@ jobs:
             - name: Setup PHP
               uses: shivammathur/setup-php@v2
               with:
-                  php-version: '8.2'
+                  php-version: '8.3'
                   extensions: pdo_mysql, gd, mbstring, openssl
 
             - name: Install Dependencies
@@ -102,7 +102,7 @@ jobs:
             - name: Setup PHP
               uses: shivammathur/setup-php@v2
               with:
-                  php-version: '8.2'
+                  php-version: '8.3'
 
             - name: Install Dependencies
               run: composer install --no-dev --optimize-autoloader
@@ -124,6 +124,7 @@ jobs:
                       .env
                       logs/**
                       tests/**
+                      v2/**
 
     homologacao:
         # Push na develop: publica em teste.kolae.online (pasta própria, fora da public_html), com a
@@ -148,7 +149,7 @@ jobs:
               if: env.TEM_FTP == 'true'
               uses: shivammathur/setup-php@v2
               with:
-                  php-version: '8.2'
+                  php-version: '8.3'
 
             - name: Install Dependencies
               if: env.TEM_FTP == 'true'
@@ -171,3 +172,4 @@ jobs:
                       .env
                       logs/**
                       tests/**
+                      v2/**

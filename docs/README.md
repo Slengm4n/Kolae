@@ -17,6 +17,7 @@ Comece por aqui. Cada assunto tem **um** lugar; se a informação estiver em doi
 | [`proposta-chat.md`](proposta-chat.md) | Proposta do chat com o responsável pela quadra: banco, contrato, painel, app, push opcional, datas, plano B e registro do andamento (D66; **concluída na v1.7.0**) | João e Rafael |
 | [`proposta-rework-painel.md`](proposta-rework-painel.md) | Proposta do rework do painel do dono (bloco "Hoje"), do admin (mesmo visual, "Precisa de atenção", páginas separadas) e do cadastro de quadra em 3 passos, com partes, datas e registro do andamento (D67; partes B e C **na v1.7.0**, cadastro em 3 passos **adiado**) | João |
 | [`proposta-premium.md`](proposta-premium.md) | Proposta do Kolae Premium: plano da quadra, estatísticas, anúncios, solicitações de horário e notificações; banco, contrato, telas, app e cronograma até 21/11 (D61–D64; **concluída na v1.7.0**) | João e Rafael |
+| [`proposta-laravel.md`](proposta-laravel.md) | Kolae 2.0 em Laravel: decisões, armadilhas, mapa da migração, testes, partes, datas até a volta às aulas e plano B (D68, aprovada em 28/12) | João |
 | [`proposta-partidas.md`](proposta-partidas.md) | Proposta das partidas com jogadores para o Kolae 2.0: fases, banco, endpoints, telas e o que decidir | João e Rafael |
 | [`hospedagem.md`](hospedagem.md) | Produção na HostGator (`https://kolae.online`, D41): como foi montada, e-mail pelo Titan, patches e o que falta no cPanel | João |
 | [`../database/kolae.dbml`](../database/kolae.dbml) | Desenho do banco como ele é hoje (abrir no dbdiagram.io) | João |

@@ -1,0 +1,104 @@
+name: Kolae 2.0 (Laravel)
+
+# Só a pasta v2/ (D68). Em PR: os testes. Em push na develop: os testes e, se passarem, a
+# publicação em v2.teste.kolae.online. Nunca publica na produção.
+on:
+    push:
+        branches:
+            - develop
+        paths:
+            - 'v2/**'
+            - 'database/schema.sql'
+            - '.github/workflows/v2.yml'
+    pull_request:
+        branches:
+            - main
+            - develop
+        paths:
+            - 'v2/**'
+            - 'database/schema.sql'
+            - '.github/workflows/v2.yml'
+
+permissions:
+    contents: read
+
+defaults:
+    run:
+        working-directory: v2
+
+jobs:
+    testes:
+        runs-on: ubuntu-latest
+
+        # Banco descartável só para os testes (o phpunit.xml sempre usa kolae_v2_teste)
+        services:
+            mysql:
+                image: mariadb:10.4
+                env:
+                    MARIADB_ROOT_PASSWORD: teste
+                    MARIADB_DATABASE: kolae_v2_teste
+                ports:
+                    - 3306:3306
+                options: >-
+                    --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pteste"
+                    --health-interval=5s
+                    --health-timeout=5s
+                    --health-retries=20
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.4'
+                  extensions: pdo_mysql, gd, mbstring, openssl
+
+            - run: composer install --no-progress
+
+            - name: Estilo do código
+              run: vendor/bin/pint --test
+
+            - name: Testes
+              env:
+                  DB_USERNAME: root
+                  DB_PASSWORD: teste
+              run: vendor/bin/phpunit
+
+    publicar:
+        needs: testes
+        if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+        runs-on: ubuntu-latest
+        env:
+            TEM_FTP: ${{ secrets.FTP_V2_SERVER != '' }}
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Homologação do v2 ainda não configurada
+              if: env.TEM_FTP != 'true'
+              run: 'echo "::notice::Sem os secrets FTP_V2_* - nada publicado (ver docs/hospedagem.md)."'
+
+            - uses: shivammathur/setup-php@v2
+              if: env.TEM_FTP == 'true'
+              with:
+                  php-version: '8.4'
+
+            - if: env.TEM_FTP == 'true'
+              run: composer install --no-dev --optimize-autoloader --no-progress
+
+            - name: FTP Deploy (v2.teste.kolae.online)
+              if: env.TEM_FTP == 'true'
+              uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+              with:
+                  server: ${{ secrets.FTP_V2_SERVER }}
+                  username: ${{ secrets.FTP_V2_USERNAME }}
+                  password: ${{ secrets.FTP_V2_PASSWORD }}
+                  local-dir: ./v2/
+                  # A conta de FTP já começa na pasta do v2. Os .gitignore vão junto de propósito:
+                  # são eles que criam as pastas vazias de storage/, sem as quais o Laravel não abre.
+                  server-dir: /
+                  exclude: |
+                      **/.git/**
+                      **/node_modules/**
+                      .env
+                      tests/**

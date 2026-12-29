@@ -377,3 +377,9 @@ Revisão do Rafael em 28/10/2026, cruzando o contrato com as telas do app (mapa,
 - **Por quê:** as telas não acompanharam o que entrou desde 05/11 (Premium, anúncios, chat, pedidos); o dono não via o que importa no dia, o admin tinha outro visual e uma página que só crescia, e o cadastro começava pelo piso.
 - **Limites:** só site, sem mudar a API nem o app; o cadastro grava os mesmos campos com as mesmas regras; o admin continua só em português (D19). Corte em 15/11; o login com Google (D65) vem depois.
 - **Onde:** `docs/proposta-rework-painel.md`.
+
+### D68 · Kolae 2.0 em Laravel, com paridade primeiro (28/12/2026)
+- **O quê:** reescrever o site e a API em **Laravel 13** (PHP 8.4) sem mudar nada para quem usa: mesmas telas, mesmas regras, mesmas URLs e **o mesmo contrato da API** (`docs/api.md`). Funcionalidades novas só depois da troca. Muda a D01 (o Laravel começa agora, depois da entrega).
+- **Como:** Laravel 13 limpo (a branch `v2.0-laravel` só como consulta), usando **o mesmo banco** sem mudar tabelas; **JWT mantido** com o mesmo segredo (o app não muda e ninguém é deslogado); HostGator, com cache e fila no banco e Tarefa Cron. Roda primeiro na homologação, com os mesmos testes de hoje; a troca é mudar a pasta do domínio, com o PHP atual guardado para voltar.
+- **Prazo:** até a volta às aulas (meados de fevereiro de 2027). **Plano B:** se só a API ficar pronta, troca só a `/api/v1` (o resto segue no PHP atual, no mesmo banco).
+- **Onde:** `docs/proposta-laravel.md`.
